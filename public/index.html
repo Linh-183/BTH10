@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realtime Chat App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-container">
+        <h2>Tham gia hệ thống Chat</h2>
+        <input type="text" id="username-input" placeholder="Nhập tên của bạn...">
+        <button id="join-btn">Vào phòng chat</button>
+    </div>
+
+    <div id="chat-container" class="hidden">
+        
+        <div class="sidebar">
+            <div class="my-profile">
+                <div class="avatar-me">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </div>
+                <div class="my-info">
+                    <div class="my-name" id="my-name-display">Đang tải...</div>
+                    <div class="my-status"><span class="status-dot"></span> Đang trực tuyến</div>
+                </div>
+            </div>
+
+            <h3 class="list-title">Danh sách Online</h3>
+            <ul id="user-list">
+                </ul>
+        </div>
+
+        <div class="main-chat">
+            <div class="chat-header">
+                <div class="chat-partner-info">
+                    <h3>Chat riêng với: <span id="current-chat-user">Chưa chọn người dùng</span></h3>
+                    <div id="partner-status" class="partner-status offline">Vui lòng chọn một người trong danh sách để bắt đầu</div>
+                </div>
+            </div>
+            
+            <div id="chat-messages">
+                </div>
+            
+            <div class="chat-input-area">
+                <input type="text" id="message-input" placeholder="Nhập tin nhắn của bạn..." disabled>
+                <button id="send-btn" disabled>Gửi</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
